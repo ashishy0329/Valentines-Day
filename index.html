@@ -3,85 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Shivanya 💗</title>
+<title>For Shivanya 💖</title>
 
 <style>
 body {
   margin: 0;
-  height: 100vh;
-  background: radial-gradient(circle at top, #2b0014, #000);
-  font-family: Arial, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  color: #fff;
-}
-
-/* Floating hearts & petals */
-.floating {
-  position: fixed;
-  top: -10px;
-  font-size: 20px;
-  animation: fall linear forwards;
-  opacity: 0.8;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(120vh);
-    opacity: 0;
-  }
-}
-
-.container {
-  width: 90%;
-  max-width: 360px;
-  background: rgba(255, 182, 193, 0.12);
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow: 0 0 35px rgba(255,105,180,0.45);
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #2b0a1f, #0b0207);
+  color: #ffd6e8;
   text-align: center;
-  backdrop-filter: blur(6px);
+  overflow-x: hidden;
 }
 
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+  color: #ff5fa2;
+}
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Container */
+.container {
+  padding: 25px;
+  max-width: 520px;
+  margin: auto;
+}
+
+/* Title */
 h1 {
-  color: #ff85a2;
+  font-size: 2.2rem;
+  color: #ff8fc7;
+  margin-bottom: 10px;
 }
 
-h2 {
-  color: #ffb3c6;
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
 }
-
-p {
-  color: #ffe6ec;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-button {
-  padding: 12px 24px;
-  border-radius: 30px;
+.tabs button {
+  background: #ff4f9a;
   border: none;
-  font-size: 16px;
-  margin: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: 14px;
   cursor: pointer;
 }
-
-.next {
-  background: linear-gradient(45deg,#ff5d8f,#ff87ab);
-  color: white;
+.tabs button.active {
+  background: #ff8fc7;
 }
 
-.yes {
-  background: #ff4d88;
-  color: white;
+/* Sections */
+.section {
+  display: none;
+  background: rgba(255,255,255,0.08);
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 15px;
+}
+.section.active {
+  display: block;
 }
 
-.no {
-  background: #555;
-  color: #eee;
-  position: relative;
+/* Tulips */
+.tulip {
+  font-size: 28px;
+  margin: 10px;
 }
 
-.tab { dis
+/* Footer */
+.footer {
+  margin-top: 30px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "💗";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+  <h1>Shivanya 💖</h1>
+  <p>You make my world softer, warmer, and brighter.</p>
+
+  <div class="tulip">🌷 🌷 🌷</div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="active" onclick="openTab(0)">Love Letter 💌</button>
+    <button onclick="openTab(1)">Feelings 💗</button>
+    <button onclick="openTab(2)">Promise 🤞</button>
+  </div>
+
+  <!-- Sections -->
+  <div class="section active">
+    <p>
+      My dearest Shivanya,<br><br>
+      This isn’t just a page — it’s my heart written in silence.
+      You are the calm in my chaos, the smile I look for,
+      and the love I never want to lose.<br><br>
+      Will you be my Valentine? 💖
+    </p>
+  </div>
+
+  <div class="section">
+    <p>
+      Every message from you feels like a hug.<br>
+      Every thought of you makes my day lighter.<br>
+      You are my safe place. 🌷
+    </p>
+  </div>
+
+  <div class="section">
+    <p>
+      I promise honesty, effort, growth, and love.<br>
+      Even on quiet days, my heart chooses you. 🤍
+    </p>
+  </div>
+
+  <div class="footer">
+    Made with love, just for you 💕
+  </div>
+</div>
+
+<script>
+function openTab(index) {
+  let buttons = document.querySelectorAll(".tabs button");
+  let sections = document.querySelectorAll(".section");
+
+  buttons.forEach(b => b.classList.remove("active"));
+  sections.forEach(s => s.classList.remove("active"));
+
+  buttons[index].classList.add("active");
+  sections[index].classList.add("active");
+}
+</script>
+
+</body>
+</html>
