@@ -6,23 +6,58 @@
 <title>For Shivanya 💖</title>
 <style>
   body {
-    margin:0; font-family: sans-serif; background:#1b0a15; color:pink; text-align:center;
+    margin:0; font-family: 'Segoe UI', sans-serif; color:pink; text-align:center;
     overflow-x:hidden;
+    background: linear-gradient(#1b0a15, #330022);
+    background-image:
+      url('https://i.ibb.co/k2bZ0yM/pink-tulip-bg.png'); /* Subtle tulip image */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
   }
-  .tab { display:none; padding:40px 20px; }
+  .overlay {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background: rgba(27,10,21,0.85);
+    z-index:0;
+  }
+  .content {
+    position: relative; z-index:1; padding:40px 20px;
+  }
+  .tab { display:none; padding:20px 10px; }
   .tab.active { display:block; }
-  button { background:pink; color:#1b0a15; border:none; padding:10px 20px; margin:5px; border-radius:20px; font-size:16px; cursor:pointer; }
-  h1 { font-size:2em; margin-bottom:10px; }
-  p { font-size:1.2em; }
-  /* Falling hearts animation */
-  .heart { position:fixed; font-size:24px; animation:fall 5s linear infinite; }
+  button { background:pink; color:#1b0a15; border:none; padding:12px 25px; margin:5px; border-radius:25px; font-size:16px; cursor:pointer; transition:0.3s; z-index:1; position:relative; }
+  button:hover { background:#ff69b4; color:white; }
+  h1 { font-size:2em; margin-bottom:15px; }
+  p { font-size:1.2em; line-height:1.6em; }
+
+  /* Hearts */
+  .heart { position:fixed; font-size:24px; animation:fall 5s linear infinite; z-index:2; }
   @keyframes fall { 0%{top:-50px} 100%{top:100vh} }
+
+  /* Surprise popup */
+  #popup {
+    position: fixed; top:50%; left:50%; transform: translate(-50%, -50%);
+    background: #ff69b4; color:#1b0a15; padding:30px 50px; border-radius:25px;
+    font-size:1.8em; text-align:center; opacity:0; z-index:3;
+    box-shadow: 0 0 30px #ff69b4aa;
+    animation:fadeInOut 4s forwards;
+  }
+  @keyframes fadeInOut {
+    0%{opacity:0; transform: translate(-50%, -60%) scale(0.5);}
+    20%{opacity:1; transform: translate(-50%, -50%) scale(1);}
+    80%{opacity:1; transform: translate(-50%, -50%) scale(1);}
+    100%{opacity:0; transform: translate(-50%, -40%) scale(0.5);}
+  }
 </style>
 </head>
 <body>
 
-<h1>For Shivanya 💖</h1>
-<p>Click below to see your love surprise</p>
+<div class="overlay"></div>
+
+<div class="content">
+<h1>For Shivanya 🌷💖</h1>
+<p>Click below to explore your little surprise made with all my love 💗</p>
 
 <button onclick="showTab('welcome')">Welcome</button>
 <button onclick="showTab('letter')">Love Letter</button>
@@ -30,18 +65,39 @@
 
 <div id="welcome" class="tab active">
   <h1>Hi Shivanya 🌷</h1>
-  <p>Welcome to this little surprise made just for you 💗</p>
+  <p>
+    Welcome, my love, to this little world I created just for you. Every color, every word, every heart you see here carries a piece of my heart. 
+    I wanted to make something that reminds you of us, of our laughs, our sweet moments, and every time your smile has lit up my world. 
+    I hope each line makes you feel how much you mean to me and how deeply you are loved 💖.
+  </p>
 </div>
 
 <div id="letter" class="tab">
   <h1>💌 My Love Letter 💌</h1>
-  <p>Shivanya, you are my everything. Every moment with you is a treasure. I love you more than words can say. 💖</p>
+  <p>
+    Shivanya, you are my sunshine on the cloudiest days, my comfort when I feel lost, and my joy in every moment we share. 
+    Every heartbeat whispers your name, every thought is painted with your laughter. 
+    I promise to hold your hand through every storm, to cherish your dreams as if they were my own, 
+    and to love you endlessly, without hesitation or pause. 💕  
+    You are my first thought in the morning, my sweetest memory before I sleep, 
+    and everything in between feels brighter because you exist in my life.  
+    I am yours completely, and I hope this little surprise makes your heart smile as much as you make mine every day 💖.
+  </p>
 </div>
 
 <div id="promise" class="tab">
   <h1>🌟 My Promise 🌟</h1>
-  <p>I promise to always make you smile, support you, and love you endlessly 💕</p>
+  <p>
+    I promise to always be your safe place, your partner in adventures, and the person who lifts you when life feels heavy.  
+    I promise to laugh with you, cry with you, and grow with you through every moment.  
+    I promise to love you with every piece of me, to never take you for granted, and to remind you every day how truly special you are.  
+    Shivanya, you are my heart, my happiness, and my forever — I vow to treasure you today, tomorrow, and for all the days to come 💗.
+  </p>
 </div>
+</div>
+
+<!-- Surprise Popup -->
+<div id="popup">Shivanya 💗, this surprise is for YOU!</div>
 
 <script>
 function showTab(id){
@@ -49,7 +105,7 @@ function showTab(id){
   document.getElementById(id).classList.add('active');
 }
 
-// Falling hearts
+// Floating hearts
 function createHeart(){
   const heart = document.createElement('div');
   heart.className='heart';
@@ -60,6 +116,12 @@ function createHeart(){
   setTimeout(()=>heart.remove(),5000);
 }
 setInterval(createHeart,500);
+
+// Show popup on load
+window.onload = function(){
+  const popup = document.getElementById('popup');
+  popup.style.display='block';
+};
 </script>
 
 </body>
