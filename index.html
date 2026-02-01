@@ -4,159 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Shivanya 💖</title>
-
 <style>
-body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background: radial-gradient(circle at top, #2b0a1f, #0b0207);
-  color: #ffd6e8;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-/* Floating hearts */
-.heart {
-  position: fixed;
-  bottom: -10px;
-  font-size: 18px;
-  animation: floatUp 6s linear infinite;
-  color: #ff5fa2;
-}
-@keyframes floatUp {
-  from { transform: translateY(0); opacity: 1; }
-  to { transform: translateY(-110vh); opacity: 0; }
-}
-
-/* Container */
-.container {
-  padding: 25px;
-  max-width: 520px;
-  margin: auto;
-}
-
-/* Title */
-h1 {
-  font-size: 2.2rem;
-  color: #ff8fc7;
-  margin-bottom: 10px;
-}
-
-/* Tabs */
-.tabs {
-  display: flex;
-  justify-content: space-around;
-  margin: 20px 0;
-}
-.tabs button {
-  background: #ff4f9a;
-  border: none;
-  padding: 10px 14px;
-  border-radius: 20px;
-  color: white;
-  font-size: 14px;
-  cursor: pointer;
-}
-.tabs button.active {
-  background: #ff8fc7;
-}
-
-/* Sections */
-.section {
-  display: none;
-  background: rgba(255,255,255,0.08);
-  padding: 20px;
-  border-radius: 18px;
-  margin-top: 15px;
-}
-.section.active {
-  display: block;
-}
-
-/* Tulips */
-.tulip {
-  font-size: 28px;
-  margin: 10px;
-}
-
-/* Footer */
-.footer {
-  margin-top: 30px;
-  font-size: 13px;
-  opacity: 0.7;
-}
+  body {
+    margin:0; font-family: sans-serif; background:#1b0a15; color:pink; text-align:center;
+    overflow-x:hidden;
+  }
+  .tab { display:none; padding:40px 20px; }
+  .tab.active { display:block; }
+  button { background:pink; color:#1b0a15; border:none; padding:10px 20px; margin:5px; border-radius:20px; font-size:16px; cursor:pointer; }
+  h1 { font-size:2em; margin-bottom:10px; }
+  p { font-size:1.2em; }
+  /* Falling hearts animation */
+  .heart { position:fixed; font-size:24px; animation:fall 5s linear infinite; }
+  @keyframes fall { 0%{top:-50px} 100%{top:100vh} }
 </style>
 </head>
-
 <body>
 
-<!-- Floating Hearts -->
-<script>
-for (let i = 0; i < 25; i++) {
-  let h = document.createElement("div");
-  h.className = "heart";
-  h.innerHTML = "💗";
-  h.style.left = Math.random() * 100 + "vw";
-  h.style.animationDelay = Math.random() * 5 + "s";
-  document.body.appendChild(h);
-}
-</script>
+<h1>For Shivanya 💖</h1>
+<p>Click below to see your love surprise</p>
 
-<div class="container">
-  <h1>Shivanya 💖</h1>
-  <p>You make my world softer, warmer, and brighter.</p>
+<button onclick="showTab('welcome')">Welcome</button>
+<button onclick="showTab('letter')">Love Letter</button>
+<button onclick="showTab('promise')">Promise</button>
 
-  <div class="tulip">🌷 🌷 🌷</div>
+<div id="welcome" class="tab active">
+  <h1>Hi Shivanya 🌷</h1>
+  <p>Welcome to this little surprise made just for you 💗</p>
+</div>
 
-  <!-- Tabs -->
-  <div class="tabs">
-    <button class="active" onclick="openTab(0)">Love Letter 💌</button>
-    <button onclick="openTab(1)">Feelings 💗</button>
-    <button onclick="openTab(2)">Promise 🤞</button>
-  </div>
+<div id="letter" class="tab">
+  <h1>💌 My Love Letter 💌</h1>
+  <p>Shivanya, you are my everything. Every moment with you is a treasure. I love you more than words can say. 💖</p>
+</div>
 
-  <!-- Sections -->
-  <div class="section active">
-    <p>
-      My dearest Shivanya,<br><br>
-      This isn’t just a page — it’s my heart written in silence.
-      You are the calm in my chaos, the smile I look for,
-      and the love I never want to lose.<br><br>
-      Will you be my Valentine? 💖
-    </p>
-  </div>
-
-  <div class="section">
-    <p>
-      Every message from you feels like a hug.<br>
-      Every thought of you makes my day lighter.<br>
-      You are my safe place. 🌷
-    </p>
-  </div>
-
-  <div class="section">
-    <p>
-      I promise honesty, effort, growth, and love.<br>
-      Even on quiet days, my heart chooses you. 🤍
-    </p>
-  </div>
-
-  <div class="footer">
-    Made with love, just for you 💕
-  </div>
+<div id="promise" class="tab">
+  <h1>🌟 My Promise 🌟</h1>
+  <p>I promise to always make you smile, support you, and love you endlessly 💕</p>
 </div>
 
 <script>
-function openTab(index) {
-  let buttons = document.querySelectorAll(".tabs button");
-  let sections = document.querySelectorAll(".section");
-
-  buttons.forEach(b => b.classList.remove("active"));
-  sections.forEach(s => s.classList.remove("active"));
-
-  buttons[index].classList.add("active");
-  sections[index].classList.add("active");
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 }
+
+// Falling hearts
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className='heart';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.color=['pink','#ff69b4','#ff1493'][Math.floor(Math.random()*3)];
+  heart.innerText='💖';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,500);
 </script>
 
 </body>
